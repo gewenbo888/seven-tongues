@@ -1,0 +1,75 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,700;9..144,900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@400;700;900&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #07060a;
+  --bg-2: #0c0a12;
+  --ink: #f5f1e8;
+  --ink-2: #d6cfbe;
+  --ink-dim: #8a8475;
+}
+
+html, body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: theme("fontFamily.body");
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Subtle film-grain noise everywhere */
+body::before {
+  content: "";
+  position: fixed; inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(rgba(255,255,255,.03) 1px, transparent 1px) 0 0/3px 3px,
+    radial-gradient(circle at 20% 10%, rgba(167,139,250,.08), transparent 50%),
+    radial-gradient(circle at 80% 90%, rgba(239,68,68,.06), transparent 50%);
+  z-index: 0;
+  mix-blend-mode: screen;
+}
+
+#__next, main { position: relative; z-index: 1; }
+
+/* Selection */
+::selection { background: #f5f1e8; color: #07060a; }
+
+/* Display font helper */
+.display { font-family: theme("fontFamily.display"); font-feature-settings: "ss01","ss02"; letter-spacing: -0.015em; }
+
+.numerals { font-variant-numeric: tabular-nums; }
+
+/* Hairline */
+.hair { box-shadow: inset 0 0 0 1px rgba(245,241,232,0.08); }
+.hair-b { border-bottom: 1px solid rgba(245,241,232,0.1); }
+.hair-t { border-top: 1px solid rgba(245,241,232,0.1); }
+.hair-r { border-right: 1px solid rgba(245,241,232,0.08); }
+.hair-l { border-left: 1px solid rgba(245,241,232,0.08); }
+
+/* The 7-stop prism gradient */
+.prism-bar {
+  background: linear-gradient(90deg,
+    #a78bfa 0%,
+    #6366f1 16.66%,
+    #3b82f6 33.33%,
+    #10b981 50%,
+    #eab308 66.66%,
+    #f97316 83.33%,
+    #ef4444 100%);
+}
+
+.prism-text {
+  background: linear-gradient(90deg, #a78bfa, #6366f1, #3b82f6, #10b981, #eab308, #f97316, #ef4444);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* The thin column dividers used in the matrix */
+.cell-link {
+  transition: background-color .35s ease, color .35s ease, transform .35s ease;
+}
+.cell-link:hover { transform: translateY(-1px); }
