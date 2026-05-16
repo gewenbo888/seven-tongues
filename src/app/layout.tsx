@@ -31,6 +31,7 @@ export const metadata: Metadata = {
     languages: { en: "/", "zh-CN": "/", "x-default": "/" },
   },
   openGraph: {
+    images: [{ url: "/opengraph-image.png", width: 1200, height: 630, alt: "Seven Tongues · 七语 — The Languages of the Senses" }],
     title: "Seven Tongues — The Languages of the Senses",
     description:
       "How many languages do you actually speak? Music, math, design, body language, code — every tongue rides a sensory channel. A bilingual taxonomy of all of them.",
@@ -41,6 +42,7 @@ export const metadata: Metadata = {
     alternateLocale: ["zh_CN"],
   },
   twitter: {
+    images: ["/twitter-image.png"],
     card: "summary_large_image",
     title: "Seven Tongues — The Languages of the Senses",
     description:
